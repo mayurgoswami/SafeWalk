@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeWalk - Women Safety Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="scripts.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Splash Screen -->
+        <div class="app-screen screen-splash --flex-box active">
+            <div class="splash-content">
+                <div class="app-logo">🪬</div>
+                <h1 class="app-name">SafeWalk</h1>
+                <p class="app-tagline">Safety Companion</p>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div class="app-screen screen-welcome">
+            <div class="welcome-content">
+                <div class="illustration-container">
+                    <div class="illustration">
+                        <i class="fas fa-user-shield"></i>
+                        <div class="safety-rings">
+                            <div class="ring ring-1"></div>
+                            <div class="ring ring-2"></div>
+                            <div class="ring ring-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-content">
+                    <h1 class="greeting">Hi, I'm SafeWalk</h1>
+                    <p class="description">I'm your personal safety companion!</p>
+
+                    <div class="question-section">
+                        <p class="question">Have we met before?</p>
+                        <p class="sub-question">Choose how you'd like to continue</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="continueAsReturning()">
+                        <div class="btn-content">
+                            <i class="fas fa-user-check"></i>
+                            <div class="btn-text">
+                                <span class="btn-title">Yes, I know you</span>
+                                <span class="btn-subtitle">Continue where we left off</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <button class="btn-secondary" onclick="continueAsNew()">
+                        <div class="btn-content">
+                            <i class="fas fa-user-plus"></i>
+                            <div class="btn-text">
+                                <span class="btn-title">I'm new here</span>
+                                <span class="btn-subtitle">Let's get to know each other</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="privacy-notice">
+                    <i class="fas fa-lock"></i>
+                    <p>Your privacy and safety are our top priority. All data is encrypted and secure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login -->
+        <div class="app-screen screen-login">
+            <div class="login-container">
+                <div class="login-header">
+                    <button class="back-button" onclick="goBackToWelcome()">
+                        <span class="arrow">‹</span>
+                        <span class="back-text">Back</span>
+                    </button>
+                </div>
+
+                <div class="login-title-section">
+                    <h1 class="login-title">Enter your phone</h1>
+                    <p class="login-subtitle">We'll send you a verification code</p>
+                </div>
+
+                <!-- Form -->
+                <form action="#" class="login-form">
+                    <div class="input-group country-selector">
+                        <label class="input-label">Country</label>
+                        <div class="select-wrapper">
+                            <select class="country-dropdown" id="country-select">
+                                <option value="+1">United States (+1)</option>
+                                <option value="+44">United Kingdom (+44)</option>
+                                <option value="+91">India (+91)</option>
+                                <option value="+61">Australia (+61)</option>
+                                <option value="+49">Germany (+49)</option>
+                                <option value="+33">France (+33)</option>
+                                <option value="+81">Japan (+81)</option>
+                                <option value="+82">South Korea (+82)</option>
+                                <option value="+86">China (+86)</option>
+                                <option value="+55">Brazil (+55)</option>
+                            </select>
+                            <span class="dropdown-arrow">▼</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group phone-input">
+                        <label class="input-label">Phone Number</label>
+                        <div class="phone-input-wrapper">
+                            <div class="country-code-display" id="country-code-display">+1</div>
+                            <input type="tel" class="phone-number-input" id="phone-number"
+                                placeholder="Your phone number" maxlength="15" pattern="[0-9]*" inputmode="numeric">
+                        </div>
+                        <p class="helper-text">Please enter your phone number including area code</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <p class="terms-text">
+                            By continuing, you agree to our
+                            <a href="#" class="terms-link">Terms of Service</a>
+                            and
+                            <a href="#" class="terms-link">Privacy Policy</a>.
+                        </p>
+                    </div>
+
+                    <!-- Next Button -->
+                    <button type="button" class="app-login-button next-button" onclick="sendOtp()">
+                        <span class="button-text">Next</span>
+                        <span class="button-icon">›</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sign up screen -->
+        <div class="app-screen screen-signup">
+            <div class="signup-container">
+                <!-- Back button -->
+                <div class="signup-header">
+                    <button class="back-button" onclick="goBackToWelcomeFromSignup()">
+                        <span class="arrow">‹</span>
+                        <span class="back-text">Back</span>
+                    </button>
+                </div>
+
+                <!-- Title section -->
+                <div class="signup-title-section">
+                    <h1 class="signup-title">Create Account</h1>
+                    <p class="signup-subtitle">Join SafeWalk for your safety</p>
+                </div>
+
+                <!-- Form -->
+                <form action="#" class="signup-form">
+                    <!-- Full Name -->
+                    <div class="input-group">
+                        <label class="input-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="text-input" id="full-name" placeholder="Enter your full name"
+                                required>
+                            <span class="input-icon">👤</span>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <input type="email" class="text-input" id="email" placeholder="your.email@example.com"
+                                required>
+                            <span class="input-icon">✉️</span>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="input-group">
+                        <label class="input-label">Phone Number</label>
+                        <div class="phone-input-wrapper">
+                            <div class="country-code-display">+1</div>
+                            <input type="tel" class="phone-number-input" placeholder="Your phone number" required>
+                        </div>
+                        <p class="helper-text">For verification and emergency contacts</p>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            Emergency Contact
+                            <span class="optional">(Optional)</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="tel" class="text-input" placeholder="Emergency phone number">
+                            <span class="input-icon">🆘</span>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group">
+                        <label class="input-label">Create Password</label>
+                        <div class="input-wrapper password-wrapper">
+                            <input type="password" class="text-input" id="password" placeholder="Minimum 8 characters"
+                                minlength="8" required>
+                            <span class="input-icon">🔒</span>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terms Checkbox -->
+                    <div class="terms-checkbox">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="checkbox-input" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">
+                                I agree to the <a href="#" class="link">Terms of Service</a>
+                                and <a href="#" class="link">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Create Account Button -->
+                    <button type="button" class="telegram-button create-button" onclick="createAccount()">
+                        <span class="button-text">Create Account</span>
+                    </button>
+
+                    <!-- Already have account -->
+                    <div class="login-link">
+                        <p>Already have an account? <a href="#" onclick="goToLogin()" class="link">Log in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- home page -->
+        <div class="app-screen screen-home">
+            <div class="home-container">
+                <!-- Header with user info -->
+                <div class="home-header">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <div class="avatar-placeholder">👤</div>
+                        </div>
+                        <div class="user-details">
+                            <h2 class="user-name">Welcome back</h2>
+                            <p class="user-status">You're safe with us</p>
+                        </div>
+                    </div>
+                    <button class="settings-button" onclick="openSettings()">⚙️</button>
+                </div>
+
+                <!-- Safety Status Card -->
+                <div class="safety-status-card">
+                    <div class="status-indicator">
+                        <div class="status-dot active"></div>
+                        <span class="status-text">Safety System Active</span>
+                    </div>
+                    <div class="status-timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span class="timer-text">24/7 Protection</span>
+                    </div>
+                </div>
+
+                <!-- Main Toggle Section -->
+                <div class="main-toggle-section">
+                    <div class="toggle-header">
+                        <h3 class="toggle-title">Navigation Mode</h3>
+                        <div class="toggle-description">Choose how you want to navigate</div>
+                    </div>
+
+                    <div class="toggle-container">
+                        <div class="toggle-option active" id="mapToggle" onclick="switchToMapView()">
+                            <div class="toggle-icon">🗺️</div>
+                            <div class="toggle-content">
+                                <div class="toggle-name">Safe Path Map</div>
+                                <div class="toggle-sub">Real-time safest routes</div>
+                            </div>
+                            <div class="toggle-indicator"></div>
+                        </div>
+
+                        <div class="toggle-option" id="guideToggle" onclick="switchToGuideView()">
+                            <div class="toggle-icon">📋</div>
+                            <div class="toggle-content">
+                                <div class="toggle-name">Safety Guide</div>
+                                <div class="toggle-sub">Tips & checklists</div>
+                            </div>
+                            <div class="toggle-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map View (Initially visible) -->
+                <div class="map-view active" id="mapView">
+                    <div class="map-header">
+                        <h3 class="map-title">Safe Path Navigation</h3>
+                        <div class="map-actions">
+                            <button class="map-action-btn" onclick="refreshRoute()">🔄</button>
+                            <button class="map-action-btn" onclick="shareLocation()">📍</button>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <div class="map-grid">
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                            </div>
+                            <div class="current-location">
+                                <div class="location-pin">📍</div>
+                                <div class="location-text">Your Location</div>
+                            </div>
+                            <div class="safe-path">
+                                <div class="path-line"></div>
+                                <div class="safe-spot" style="top: 30%; left: 60%;">🛡️</div>
+                                <div class="safe-spot" style="top: 60%; left: 30%;">🛡️</div>
+                            </div>
+                            <div class="destination">
+                                <div class="dest-pin">🏠</div>
+                                <div class="dest-text">Home</div>
+                            </div>
+                        </div>
+
+                        <div class="route-info">
+                            <div class="route-item">
+                                <span class="route-icon">⏱️</span>
+                                <span class="route-text">15 min</span>
+                            </div>
+                            <div class="route-item">
+                                <span class="route-icon">🛡️</span>
+                                <span class="route-text">High Safety</span>
+                            </div>
+                            <div class="route-item">
+                                <span class="route-icon">👥</span>
+                                <span class="route-text">Busy Area</span>
+                            </div>
+                        </div>
+
+                        <button class="start-navigation-btn" onclick="startNavigation()">
+                            <span class="nav-icon">🚶‍♀️</span>
+                            <span class="nav-text">Start Safe Navigation</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide View (Initially hidden) -->
+                <div class="guide-view" id="guideView">
+                    <div class="guide-header">
+                        <h3 class="guide-title">Safety Guide</h3>
+                        <div class="guide-subtitle">Tips for your safety</div>
+                    </div>
+
+                    <div class="guide-cards">
+                        <div class="guide-card">
+                            <div class="guide-icon">📱</div>
+                            <div class="guide-content">
+                                <h4>Emergency Contacts</h4>
+                                <p>Quickly access your emergency contacts</p>
+                                <button class="guide-btn" onclick="viewContacts()">View</button>
+                            </div>
+                        </div>
+
+                        <div class="guide-card">
+                            <div class="guide-icon">🚨</div>
+                            <div class="guide-content">
+                                <h4>Safety Checklist</h4>
+                                <p>Pre-journey safety checklist</p>
+                                <button class="guide-btn" onclick="openChecklist()">Check</button>
+                            </div>
+                        </div>
+
+                        <div class="guide-card">
+                            <div class="guide-icon">📞</div>
+                            <div class="guide-content">
+                                <h4>Emergency Numbers</h4>
+                                <p>Local emergency services</p>
+                                <button class="guide-btn" onclick="showEmergencyNumbers()">Show</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOS Section -->
+                <div class="sos-section">
+                    <div class="sos-header">
+                        <h3 class="sos-title">Emergency SOS</h3>
+                        <div class="sos-subtitle">For immediate help</div>
+                    </div>
+
+                    <div class="sos-options">
+                        <button class="sos-option" onclick="triggerAlert()">
+                            <div class="sos-icon">🚨</div>
+                            <div class="sos-name">Alert Nearby</div>
+                            <div class="sos-desc">Alert people nearby</div>
+                        </button>
+
+                        <button class="sos-option primary" onclick="triggerSOS()">
+                            <div class="sos-icon">🆘</div>
+                            <div class="sos-name">SOS Emergency</div>
+                            <div class="sos-desc">Contact authorities</div>
+                        </button>
+
+                        <button class="sos-option" onclick="shareLiveLocation()">
+                            <div class="sos-icon">📍</div>
+                            <div class="sos-name">Live Location</div>
+                            <div class="sos-desc">Share with trusted</div>
+                        </button>
+                    </div>
+
+                    <div class="safety-tips">
+                        <div class="tip-icon">💡</div>
+                        <p class="tip-text">Press and hold SOS button for 3 seconds to activate emergency mode</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
